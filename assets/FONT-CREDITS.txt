@@ -1,0 +1,6 @@
+Fuente: Minecraft Regular
+Autor indicado en los metadatos: Pwnage_Block (2011).
+Proyecto original: FontStruct — http://fontstruct.com/fontstructions/show/432966
+Licencia indicada en los metadatos del archivo original: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0).
+Archivo publicado: minecraft.woff2, conversión web WOFF2 del archivo TTF proporcionado para PixelNexo.
+La conversión conserva la atribución y se distribuye bajo CC BY-SA 3.0.
