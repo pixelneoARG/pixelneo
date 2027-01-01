@@ -58,6 +58,18 @@ try {
         $lines.Add($volume.DriveLetter + ":\ | " + $volume.FileSystem + " | Libre: " + $free + " GB de " + $size + " GB")
     }
     $lines.Add("")
+    $lines.Add("[APLICACIONES CONFIGURADAS PARA INICIAR]")
+    try {
+        foreach ($startup in (Get-CimInstance -ClassName Win32_StartupCommand -ErrorAction Stop | Select-Object -First 40)) {
+            $lines.Add($startup.Name + " | Ubicacion: " + $startup.Location)
+        }
+    } catch { $lines.Add("No se pudo consultar la lista de inicio.") }
+    $lines.Add("")
+    $lines.Add("[PROCESOS CON MAYOR USO DE MEMORIA EN ESTE MOMENTO]")
+    foreach ($process in (Get-Process -ErrorAction SilentlyContinue | Sort-Object WorkingSet64 -Descending | Select-Object -First 10)) {
+        $lines.Add($process.ProcessName + " | Memoria MB: " + [math]::Round($process.WorkingSet64 / 1MB, 1) + " | CPU acumulada s: " + [math]::Round($process.CPU, 1))
+    }
+    $lines.Add("")
     $lines.Add("[PLAN DE ENERGIA]")
     $lines.Add((& powercfg.exe /getactivescheme 2>&1 | Out-String).Trim())
     $lines.Add("")
