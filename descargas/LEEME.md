@@ -16,7 +16,7 @@ No ejecutes todas las etapas a ciegas. Lee el script, explica que hara y consigu
 
 Abre Windows PowerShell desde la carpeta donde descargaste el archivo. Si tu politica permite scripts locales, ejecuta el archivo con su ruta relativa, por ejemplo: .\01-diagnostico.ps1
 
-Si PowerShell bloquea la ejecucion, revisa primero el archivo. Para una sesion puntual, puedes usar Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned; afecta solo a esa ventana y no cambia la politica global. No uses Unrestricted o Bypass, ni cambies la politica de todo el equipo para ejecutar un optimizador.
+Si Windows marca el archivo descargado como procedente de Internet, primero abre y revisa el codigo. Solo si confias en ese archivo, puedes desbloquear ese archivo individual desde la carpeta de descarga con Unblock-File -LiteralPath .\\01-diagnostico.ps1. Si la politica de ejecucion sigue bloqueando los scripts locales, Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned afecta solo a esa ventana de PowerShell y no cambia la politica global. Repite el procedimiento para cada script que revises. No uses Unrestricted o Bypass, ni cambies la politica de todo el equipo.
 
 ## Controladores oficiales
 
