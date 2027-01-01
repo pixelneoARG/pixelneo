@@ -48,8 +48,21 @@
     .feature{border:1px solid var(--line);border-radius:0;padding:30px;background:linear-gradient(120deg,rgba(15,20,31,.9),rgba(8,10,16,.75));display:flex;align-items:center;justify-content:space-between;gap:30px}
     .feature h3{font-size:1.5rem;letter-spacing:-.04em;margin:9px 0}.feature p{color:var(--muted);line-height:1.7;max-width:570px;margin:0}
     .feature-mark{width:80px;height:80px;flex:0 0 80px;border-radius:0;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#ffffff;font-size:1.8rem;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(12,12,15,.4))}
+
+    .download-intro{margin-bottom:26px}
+    .download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .download-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,22,27,.88),rgba(8,9,12,.9));padding:24px;min-height:205px;display:flex;flex-direction:column;align-items:flex-start;position:relative}
+    .download-card .stage{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#bdbdbd}
+    .download-card h3{font-size:1.22rem;letter-spacing:-.035em;margin:19px 0 8px}
+    .download-card p{color:var(--muted);font-size:.86rem;line-height:1.65;margin:0 0 20px;max-width:460px}
+    .download-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:10px 14px;border:1px solid rgba(255,255,255,.42);color:#fff;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s}
+    .download-btn:hover{background:#fff;color:#050609}
+    .kit-warning{border-left:2px solid #ddd;padding:14px 17px;margin-top:18px;background:rgba(255,255,255,.035);color:#aeb2bb;font-size:.82rem;line-height:1.7}
+    .source-list{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px}
+    .source-list a{font-size:.8rem;color:#d7d7d7;text-decoration:underline;text-decoration-color:#666;text-underline-offset:4px}
+    .source-list a:hover{color:#fff;text-decoration-color:#fff}
     footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0;color:#687185;font-size:.78rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:760px){.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
+    @media(max-width:760px){.download-grid{grid-template-columns:1fr}.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -75,7 +88,32 @@
         <a class="tile" href="#guias"><small>03 / Knowledge</small><h3>Guías que resuelven</h3><p>Otra lista de cosas que sirven para solucionar errores comunes en todo tipo de aplicaciones. ❌</p><span class="arrow">↗</span></a>
       </div>
     </section>
-    <section class="wrap" id="rendimiento"><div class="feature"><div><div class="kicker">Tecnología para todos</div><h3>No necesitás lo más caro para disfrutar más.</h3><p>PixelNexo busca acercarte herramientas, configuraciones y recomendaciones prácticas para aprovechar mejor el hardware que ya tenés.</p></div><div class="feature-mark" aria-hidden="true">✧</div></div></section>
+    <section class="wrap" id="rendimiento">
+      <div class="download-intro">
+        <div class="kicker">PixelNexo Performance Toolkit</div>
+        <h2>Optimizá con método.</h2>
+        <p class="section-copy">Un kit gratuito por etapas para diagnosticar, reparar y ajustar Windows sin trucos peligrosos ni promesas falsas.</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card"><span class="stage">Etapa 01 · Solo lectura</span><h3>Diagnóstico completo</h3><p>Genera un informe local del procesador, memoria, gráficos, discos, Windows y plan de energía. No cambia nada.</p><a class="download-btn" href="https://github.com/pixelneoARG/pixelneo/raw/refs/heads/main/descargas/01-diagnostico.ps1" download>Descargar .PS1 ↗</a></article>
+        <article class="download-card"><span class="stage">Etapa 02 · Reparación</span><h3>Reparar Windows</h3><p>Ejecuta DISM RestoreHealth y SFC para comprobar y reparar la imagen y los archivos protegidos del sistema. Requiere administrador.</p><a class="download-btn" href="https://github.com/pixelneoARG/pixelneo/raw/refs/heads/main/descargas/02-reparar-windows.ps1" download>Descargar .PS1 ↗</a></article>
+        <article class="download-card"><span class="stage">Etapa 03 · Limpieza prudente</span><h3>Temporales antiguos</h3><p>Analiza la carpeta temporal del usuario y calcula el espacio recuperable. Solo elimina archivos de más de 14 días si confirmás.</p><a class="download-btn" href="https://github.com/pixelneoARG/pixelneo/raw/refs/heads/main/descargas/03-limpiar-temporales.ps1" download>Descargar .PS1 ↗</a></article>
+        <article class="download-card"><span class="stage">Etapa 04 · Opcional</span><h3>Plan de energía</h3><p>Permite probar Alto rendimiento y genera un archivo para volver al plan anterior. Puede aumentar temperatura y consumo.</p><a class="download-btn" href="https://github.com/pixelneoARG/pixelneo/raw/refs/heads/main/descargas/04-plan-energia-opcional.ps1" download>Descargar .PS1 ↗</a></article>
+        <article class="download-card"><span class="stage">Etapa 05 · Ajustes manuales</span><h3>Preparar para jugar</h3><p>Abre los ajustes de Modo Juego, capturas, aplicaciones de inicio, energía y gráficos. Vos decidís qué cambiar.</p><a class="download-btn" href="https://github.com/pixelneoARG/pixelneo/raw/refs/heads/main/descargas/05-ajustes-para-jugar.ps1" download>Descargar .PS1 ↗</a></article>
+        <article class="download-card"><span class="stage">Documentación</span><h3>Leé antes de ejecutar</h3><p>Orden recomendado, instrucciones, advertencias, fuentes oficiales y cómo medir los resultados.</p><a class="download-btn" href="https://github.com/pixelneoARG/pixelneo/blob/main/descargas/LEEME.md" target="_blank" rel="noopener">Abrir guía ↗</a></article>
+      </div>
+      <div class="kit-warning"><strong>Importante:</strong> ningún archivo puede garantizar “millones de FPS” ni convertir cualquier PC en una máquina nueva. El resultado depende del hardware, las temperaturas, los controladores y el juego. Medí el mismo escenario antes y después. Este kit no desactiva Defender, Firewall, Windows Update ni servicios esenciales.</div>
+      <div class="kicker" style="margin-top:34px">Fuentes y herramientas de confianza</div>
+      <div class="source-list">
+        <a href="https://support.microsoft.com/es-es/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener">Microsoft · Rendimiento de Windows ↗</a>
+        <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image?view=windows-11" target="_blank" rel="noopener">Microsoft · DISM y reparación ↗</a>
+        <a href="https://www.amd.com/en/support/download/drivers.html" target="_blank" rel="noopener">AMD · Drivers ↗</a>
+        <a href="https://www.nvidia.com/en-us/drivers/" target="_blank" rel="noopener">NVIDIA · Drivers ↗</a>
+        <a href="https://www.intel.com/content/www/us/en/support/detect.html" target="_blank" rel="noopener">Intel · Driver Assistant ↗</a>
+        <a href="https://github.com/CXWorld/CapFrameX" target="_blank" rel="noopener">GitHub · CapFrameX ↗</a>
+        <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor" target="_blank" rel="noopener">GitHub · LibreHardwareMonitor ↗</a>
+      </div>
+    </section>
     <section class="wrap" id="nosotros"><div class="section-top"><div><div class="kicker">PixelNexo</div><h2>Conectá. Descubrí. Mejorá.</h2></div><p class="section-copy">Un espacio hecho para quienes disfrutan el gaming y quieren aprender de tecnología sin vueltas.</p></div></section>
   </main>
   <footer><div class="wrap foot"><span>© 2027 PixelNexo. Gaming · Tecnología · Rendimiento.</span><span>Hecho para explorar el siguiente nivel.</span></div></footer>
