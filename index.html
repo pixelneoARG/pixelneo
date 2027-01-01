@@ -66,6 +66,30 @@
     .howto-subnote{color:#a9a9a9;font-size:.8rem;line-height:1.65;margin-top:18px}
     .howto-admin{margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.25);font-size:.85rem;color:#d0d0d0;line-height:1.65}
     .howto-admin strong{color:#fff}
+    .games-intro{margin-bottom:24px}
+    .games-feature{border:1px solid rgba(255,255,255,.5);background:linear-gradient(110deg,rgba(255,255,255,.09),rgba(255,255,255,.025));padding:clamp(22px,4vw,34px);margin:26px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .games-feature .limited{color:#d8d8d8;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .games-feature h3{font-size:clamp(1.5rem,3.3vw,2.25rem);letter-spacing:-.055em;margin:12px 0 9px}
+    .games-feature p{margin:0;color:#bcbcbc;line-height:1.65;max-width:650px;font-size:.9rem}
+    .games-feature .offer-side{text-align:right;min-width:155px}
+    .games-feature .offer-side strong{display:block;font-size:1rem;letter-spacing:.03em}
+    .games-feature .offer-side small{display:block;color:#aaa;margin-top:5px;font-size:.75rem}
+    .games-filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+    .game-filter{background:transparent;border:1px solid rgba(255,255,255,.26);color:#d0d0d0;padding:10px 14px;font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+    .game-filter[aria-pressed="true"],.game-filter:hover{background:#fff;color:#050609;border-color:#fff}
+    .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .game-card{border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(20,22,27,.88),rgba(8,9,12,.9));padding:22px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;min-height:238px}
+    .game-card[hidden]{display:none}
+    .game-card .game-meta{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:#bdbdbd}
+    .game-card h3{font-size:1.25rem;letter-spacing:-.035em;margin:16px 0 8px}
+    .game-card p{font-size:.86rem;line-height:1.65;color:#aeb2bb;margin:0 0 15px}
+    .game-spec{border-top:1px solid rgba(255,255,255,.13);padding-top:11px;margin-top:auto;width:100%;color:#ddd;font-size:.77rem;line-height:1.6}
+    .game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .game-link{display:inline-flex;padding:10px 13px;border:1px solid rgba(255,255,255,.42);color:#fff;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+    .game-link:hover{background:#fff;color:#050609}
+    .game-note{color:#929292;font-size:.78rem;line-height:1.7;margin-top:18px}
+    .store-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px}
+    .store-links a{color:#dedede;font-size:.82rem;text-decoration:underline;text-decoration-color:#666;text-underline-offset:4px}
     .download-intro{margin-bottom:26px}
     .download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .download-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,22,27,.88),rgba(8,9,12,.9));padding:24px;min-height:205px;display:flex;flex-direction:column;align-items:flex-start;position:relative}
@@ -79,7 +103,7 @@
     .source-list a{font-size:.8rem;color:#d7d7d7;text-decoration:underline;text-decoration-color:#666;text-underline-offset:4px}
     .source-list a:hover{color:#fff;text-decoration-color:#fff}
     footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0;color:#687185;font-size:.78rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:760px){.howto-steps{grid-template-columns:1fr}.cmd-row{align-items:stretch}.copy-command{padding:10px 9px}.download-grid{grid-template-columns:1fr}.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
+    @media(max-width:760px){.games-grid{grid-template-columns:1fr}.games-feature{display:block}.games-feature .offer-side{text-align:left;margin-top:20px}.howto-steps{grid-template-columns:1fr}.cmd-row{align-items:stretch}.copy-command{padding:10px 9px}.download-grid{grid-template-columns:1fr}.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -87,7 +111,7 @@
   <canvas id="sky" aria-hidden="true"></canvas><div class="space-glow"></div>
   <header><nav class="wrap" aria-label="Navegación principal">
     <a class="brand" href="#inicio" aria-label="PixelNexo, inicio">Pixel<span>Nexo</span></a>
-    <div class="links"><a href="#explorar">Explorar</a><a href="#rendimiento">Rendimiento</a><a href="#nosotros">Sobre PixelNexo</a></div>
+    <div class="links"><a href="#juegos">Juegos gratis</a><a href="#explorar">Explorar</a><a href="#rendimiento">Rendimiento</a><a href="#nosotros">Sobre PixelNexo</a></div>
     <a class="nav-cta" href="#explorar">Descubrir <span aria-hidden="true">↗</span></a>
   </nav></header>
   <main>
@@ -104,6 +128,59 @@
         <a class="tile" href="#rendimiento"><small>02 / Performance</small><h3>Más FPS, menos límites</h3><p>Una lista de optimizaciones que me sirvieron para jugar con muchos más FPS. 📈</p><span class="arrow">↗</span></a>
         <a class="tile" href="#guias"><small>03 / Knowledge</small><h3>Guías que resuelven</h3><p>Otra lista de cosas que sirven para solucionar errores comunes en todo tipo de aplicaciones. ❌</p><span class="arrow">↗</span></a>
       </div>
+    </section>
+    <section class="wrap" id="juegos">
+      <div class="games-intro">
+        <div class="kicker">Zona gaming · $0</div>
+        <h2>Juegazos gratis para descargar.</h2>
+        <p class="section-copy">Juegos realmente gratuitos, regalos por tiempo limitado y opciones para PCs de entrada. Todos los enlaces llevan a tiendas oficiales.</p>
+      </div>
+      <div class="games-feature">
+        <div><div class="limited">Regalo temporal · Epic Games Store</div><h3>PAYDAY 3 — reclamalo gratis</h3><p>El juego aparece como gratis en Epic Games Store hasta el 7 de enero de 2027. Reclamalo durante la promoción para sumarlo a tu biblioteca. La oferta puede cambiar por región y horario: comprobá que figure a $0 antes de confirmar.</p></div>
+        <div class="offer-side"><strong>GRATIS POR TIEMPO LIMITADO</strong><small>Hasta el 7 de enero de 2027</small><div class="game-actions"><a class="game-link" href="https://store.epicgames.com/es-MX/free-games" target="_blank" rel="noopener">Ver regalo en Epic ↗</a></div></div>
+      </div>
+      <div class="section-top"><div><div class="kicker">Gratis para siempre</div><h2>Elegí tu próximo juego.</h2></div><p class="section-copy">No son demos: son juegos Free-to-Play o títulos publicados como gratuitos. Algunos ofrecen compras opcionales.</p></div>
+      <div class="games-filters" role="group" aria-label="Filtrar juegos gratis">
+        <button class="game-filter" type="button" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="game-filter" type="button" data-filter="light" aria-pressed="false">PC modesta</button>
+        <button class="game-filter" type="button" data-filter="action" aria-pressed="false">Acción</button>
+        <button class="game-filter" type="button" data-filter="adventure" aria-pressed="false">Aventura</button>
+        <button class="game-filter" type="button" data-filter="multiplayer" aria-pressed="false">Multijugador</button>
+      </div>
+      <div class="games-grid">
+        <article class="game-card" data-tags="light action multiplayer">
+          <div class="game-meta">Lucha · Multijugador · Gratis permanente</div><h3>Brawlhalla</h3>
+          <p>Combates de plataformas en partidas 1 contra 1, 2 contra 2 y otros modos. Tiene juego cruzado entre plataformas.</p>
+          <div class="game-spec"><strong>Mínimos publicados:</strong> 2 GB de RAM y 800 MB de almacenamiento. Buena opción para probar en una PC modesta, aunque el rendimiento depende del equipo.</div>
+          <div class="game-actions"><a class="game-link" href="https://store.steampowered.com/app/291550/Brawlhalla/" target="_blank" rel="noopener">Conseguir en Steam ↗</a></div>
+        </article>
+        <article class="game-card" data-tags="light action multiplayer">
+          <div class="game-meta">FPS · Clases · Gratis permanente</div><h3>Team Fortress 2</h3>
+          <p>Un shooter por equipos con nueve clases, varios modos y partidas centradas en objetivos.</p>
+          <div class="game-spec"><strong>Mínimos publicados:</strong> procesador de 1,7 GHz, 512 MB de RAM y 15 GB de espacio. Los requisitos publicados son antiguos; el rendimiento real puede variar.</div>
+          <div class="game-actions"><a class="game-link" href="https://store.steampowered.com/app/440/Team_Fortress_2/" target="_blank" rel="noopener">Conseguir en Steam ↗</a></div>
+        </article>
+        <article class="game-card" data-tags="light adventure">
+          <div class="game-meta">Aventura · Misterio · Gratis permanente</div><h3>The Murder of Sonic the Hedgehog</h3>
+          <p>Una aventura de investigación con personajes de Sonic, escenarios dibujados a mano y una historia de misterio.</p>
+          <div class="game-spec"><strong>Mínimos publicados:</strong> 2 GB de RAM y 500 MB de espacio. Atención: la ficha de Steam indica interfaz en inglés.</div>
+          <div class="game-actions"><a class="game-link" href="https://store.steampowered.com/app/2324650/The_Murder_of_Sonic_the_Hedgehog/" target="_blank" rel="noopener">Conseguir en Steam ↗</a></div>
+        </article>
+        <article class="game-card" data-tags="action adventure multiplayer">
+          <div class="game-meta">Supervivencia · Zombies · Gratis permanente</div><h3>Unturned</h3>
+          <p>Supervivencia en mundo abierto: buscá recursos, construí refugios y sobreviví solo o con otros jugadores.</p>
+          <div class="game-spec"><strong>Mínimos publicados:</strong> 8 GB de RAM, procesador de 3 GHz y 4 GB de almacenamiento. No lo clasificamos como liviano: revisá los requisitos antes de instalar.</div>
+          <div class="game-actions"><a class="game-link" href="https://store.steampowered.com/app/304930/Unturned/" target="_blank" rel="noopener">Conseguir en Steam ↗</a></div>
+        </article>
+        <article class="game-card" data-tags="action multiplayer">
+          <div class="game-meta">Estrategia · Competitivo · Gratis permanente</div><h3>Dota 2</h3>
+          <p>Un MOBA de estrategia por equipos. Todos los héroes están disponibles sin pagar; tiene una curva de aprendizaje exigente.</p>
+          <div class="game-spec"><strong>Mínimos publicados:</strong> 4 GB de RAM y 60 GB de almacenamiento, además de una GPU compatible con DirectX 11. Requiere bastante espacio.</div>
+          <div class="game-actions"><a class="game-link" href="https://store.steampowered.com/app/570/Dota_2/" target="_blank" rel="noopener">Conseguir en Steam ↗</a></div>
+        </article>
+      </div>
+      <p class="game-note">“Gratis para siempre” significa que el juego base está publicado como gratuito en la tienda consultada al momento de revisar la ficha. Puede tener compras opcionales, contenido adicional pago o requisitos que cambien con actualizaciones. Siempre revisá la página oficial antes de descargar.</p>
+      <div class="store-links"><a href="https://store.steampowered.com/search/?genre=Free+to+Play&l=spanish" target="_blank" rel="noopener">Explorar catálogo Free-to-Play de Steam ↗</a><a href="https://store.epicgames.com/es-MX/free-games" target="_blank" rel="noopener">Juegos gratuitos de Epic ↗</a><a href="https://itch.io/games/free" target="_blank" rel="noopener">Indies gratis en itch.io ↗</a></div>
     </section>
     <section class="wrap" id="rendimiento">
       <div class="download-intro">
@@ -201,6 +278,18 @@
     if(reduce){ctx.clearRect(0,0,w,h);stars.forEach(s=>{ctx.globalAlpha=s.a;ctx.fillStyle='#eeeeee';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1}
     else{start();document.addEventListener('visibilitychange',()=>document.hidden?stop():start());window.addEventListener('resize',()=>{resize();if(!reduce)start()},{passive:true})}
   })();
+    const gameFilterButtons=document.querySelectorAll('.game-filter');
+    const gameCards=document.querySelectorAll('.game-card');
+    gameFilterButtons.forEach(button=>{
+      button.addEventListener('click',()=>{
+        const filter=button.getAttribute('data-filter');
+        gameFilterButtons.forEach(item=>item.setAttribute('aria-pressed',item===button?'true':'false'));
+        gameCards.forEach(card=>{
+          const tags=(card.getAttribute('data-tags')||'').split(/\\s+/);
+          card.hidden=filter!=='all'&&!tags.includes(filter);
+        });
+      });
+    });
     document.querySelectorAll('.copy-command').forEach(button=>{
       button.addEventListener('click',async()=>{
         const value=button.getAttribute('data-copy')||'';
