@@ -49,6 +49,23 @@
     .feature h3{font-size:1.5rem;letter-spacing:-.04em;margin:9px 0}.feature p{color:var(--muted);line-height:1.7;max-width:570px;margin:0}
     .feature-mark{width:80px;height:80px;flex:0 0 80px;border-radius:0;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#ffffff;font-size:1.8rem;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(12,12,15,.4))}
 
+    .howto-panel{border:1px solid rgba(255,255,255,.38);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));padding:clamp(22px,4vw,38px);margin:28px 0 32px;position:relative}
+    .howto-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;font-weight:800}
+    .howto-title{font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.04;letter-spacing:-.065em;margin:14px 0}
+    .howto-lead{font-size:1rem;line-height:1.75;color:#d0d0d0;max-width:820px;margin:0}
+    .howto-alert{border-left:4px solid #fff;padding:15px 18px;background:rgba(255,255,255,.09);margin:22px 0;font-size:.95rem;line-height:1.65;color:#fff}
+    .howto-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+    .howto-step{border:1px solid rgba(255,255,255,.18);padding:19px;background:rgba(0,0,0,.2);min-width:0}
+    .howto-num{font-size:.7rem;letter-spacing:.14em;color:#bcbcbc;text-transform:uppercase;font-weight:800}
+    .howto-step h4{font-size:1.07rem;margin:10px 0 7px;letter-spacing:-.025em}
+    .howto-step p{font-size:.87rem;color:#bcbcbc;line-height:1.65;margin:0}
+    .cmd-row{display:flex;align-items:center;gap:8px;margin-top:12px;min-width:0}
+    .cmd-row code{display:block;flex:1;min-width:0;overflow-x:auto;padding:12px;background:#050505;border:1px solid #424242;color:#fff;font-size:.82rem;white-space:nowrap}
+    .copy-command{flex:0 0 auto;background:#fff;color:#050505;border:1px solid #fff;padding:10px 12px;font-weight:800;font-size:.72rem;cursor:pointer}
+    .copy-command:hover{background:#dcdcdc}
+    .howto-subnote{color:#a9a9a9;font-size:.8rem;line-height:1.65;margin-top:18px}
+    .howto-admin{margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.25);font-size:.85rem;color:#d0d0d0;line-height:1.65}
+    .howto-admin strong{color:#fff}
     .download-intro{margin-bottom:26px}
     .download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .download-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,22,27,.88),rgba(8,9,12,.9));padding:24px;min-height:205px;display:flex;flex-direction:column;align-items:flex-start;position:relative}
@@ -62,7 +79,7 @@
     .source-list a{font-size:.8rem;color:#d7d7d7;text-decoration:underline;text-decoration-color:#666;text-underline-offset:4px}
     .source-list a:hover{color:#fff;text-decoration-color:#fff}
     footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0;color:#687185;font-size:.78rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:760px){.download-grid{grid-template-columns:1fr}.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
+    @media(max-width:760px){.howto-steps{grid-template-columns:1fr}.cmd-row{align-items:stretch}.copy-command{padding:10px 9px}.download-grid{grid-template-columns:1fr}.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -93,6 +110,23 @@
         <div class="kicker">PixelNexo Performance Toolkit</div>
         <h2>Optimizá con método.</h2>
         <p class="section-copy">Un kit gratuito por etapas para diagnosticar, reparar y ajustar Windows sin trucos peligrosos ni promesas falsas.</p>
+      </div>
+      <div class="howto-panel" id="como-usar">
+        <div class="howto-label">LEÉ ESTO ANTES DE DESCARGAR</div>
+        <h3 class="howto-title">¿No sabés cómo usar los archivos? Empezá acá.</h3>
+        <p class="howto-lead">Los archivos terminados en <strong>.PS1</strong> son scripts de PowerShell: contienen instrucciones para Windows. <strong>No son instaladores ni documentos.</strong> Si al hacer doble clic se abren en el Bloc de notas, Visual Studio Code u otro editor, no significa que estén rotos: simplemente los abriste para leer el código.</p>
+        <div class="howto-alert"><strong>IMPORTANTE:</strong> no edites el archivo ni pegues su contenido en una ventana. Descargalo y ejecutalo siguiendo estos pasos. Empezá siempre por la Etapa 01 (Diagnóstico); no ejecutes todas las etapas sin revisar qué hace cada una.</div>
+        <div class="howto-steps">
+          <div class="howto-step"><div class="howto-num">PASO 01</div><h4>Descargá el archivo</h4><p>Elegí una etapa y tocá “Descargar .PS1”. Cuando el navegador pregunte, guardalo en la carpeta <strong>Descargas</strong>. No lo abras con doble clic.</p></div>
+          <div class="howto-step"><div class="howto-num">PASO 02</div><h4>Abrí PowerShell</h4><p>Apretá Inicio en Windows, escribí <strong>PowerShell</strong> y abrí “Windows PowerShell” o “Terminal”. Para la Etapa 02, abrilo con clic derecho → <strong>Ejecutar como administrador</strong>.</p></div>
+          <div class="howto-step"><div class="howto-num">PASO 03</div><h4>Entrá a Descargas</h4><p>Copiá este comando, pegalo en PowerShell y apretá Enter. Así la consola se ubica en la carpeta donde guardaste el archivo.</p><div class="cmd-row"><code>cd "$env:USERPROFILE\Downloads"</code><button class="copy-command" type="button" data-copy='cd "$env:USERPROFILE\Downloads"'>COPIAR</button></div></div>
+          <div class="howto-step"><div class="howto-num">PASO 04</div><h4>Prepará el archivo descargado</h4><p>Para el diagnóstico, copiá el comando de abajo y apretá Enter. Esto quita el bloqueo de procedencia de Internet <strong>solo a ese archivo</strong>. Hacelo únicamente si lo descargaste de PixelNexo y revisaste su origen.</p><div class="cmd-row"><code>Unblock-File -LiteralPath .\01-diagnostico.ps1</code><button class="copy-command" type="button" data-copy='Unblock-File -LiteralPath .\01-diagnostico.ps1'>COPIAR</button></div></div>
+          <div class="howto-step"><div class="howto-num">PASO 05</div><h4>Ejecutá la Etapa 01</h4><p>Ahora copiá este comando y apretá Enter. El diagnóstico es de solo lectura y guardará un informe en tu Escritorio.</p><div class="cmd-row"><code>.\01-diagnostico.ps1</code><button class="copy-command" type="button" data-copy='.\01-diagnostico.ps1'>COPIAR</button></div></div>
+          <div class="howto-step"><div class="howto-num">PASO 06</div><h4>Seguí las instrucciones</h4><p>Leé lo que muestra PowerShell. Algunas etapas piden escribir una palabra para confirmar. Si no estás seguro de un mensaje, cancelá y pedí ayuda antes de continuar.</p></div>
+        </div>
+        <div class="howto-admin"><strong>¿Querés ejecutar otra etapa?</strong> Repetí el paso 04 y 05 cambiando el nombre por el archivo descargado. Por ejemplo, para la limpieza: <code>Unblock-File -LiteralPath .\03-limpiar-temporales.ps1</code> y después <code>.\03-limpiar-temporales.ps1</code>. La Etapa 02 requiere abrir PowerShell como administrador; las demás no deberían necesitarlo.</div>
+        <p class="howto-subnote"><strong>Si Windows dice “la ejecución de scripts está deshabilitada”:</strong> solo en esa ventana de PowerShell, podés ejecutar <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned</code> y confirmar con <code>Y</code> si te lo pide. Después repetí el comando <code>Unblock-File</code> para el archivo de PixelNexo. Esta configuración dura solamente hasta que cierres esa ventana. Si una política de tu equipo lo impide, no intentes saltártela: consultá al administrador.</p>
+        <p class="howto-subnote">Nunca ejecutes scripts de origen desconocido. PixelNexo publica los archivos para que puedas leerlos antes. Si preferís no usar PowerShell, no ejecutes estos descargables.</p>
       </div>
       <div class="download-grid">
         <article class="download-card"><span class="stage">Etapa 01 · Solo lectura</span><h3>Diagnóstico completo</h3><p>Genera un informe local del procesador, memoria, gráficos, discos, Windows y plan de energía. No cambia nada.</p><a class="download-btn" href="descargas/01-diagnostico.ps1" download>Descargar .PS1 ↗</a></article>
@@ -155,6 +189,23 @@
     if(reduce){ctx.clearRect(0,0,w,h);stars.forEach(s=>{ctx.globalAlpha=s.a;ctx.fillStyle='#eeeeee';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1}
     else{start();document.addEventListener('visibilitychange',()=>document.hidden?stop():start());window.addEventListener('resize',()=>{resize();if(!reduce)start()},{passive:true})}
   })();
+    document.querySelectorAll('.copy-command').forEach(button=>{
+      button.addEventListener('click',async()=>{
+        const value=button.getAttribute('data-copy')||'';
+        try{
+          await navigator.clipboard.writeText(value);
+          const old=button.textContent;button.textContent='COPIADO';
+          setTimeout(()=>button.textContent=old,1400);
+        }catch(e){
+          const field=document.createElement('textarea');field.value=value;
+          field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);
+          field.select();
+          try{document.execCommand('copy');button.textContent='COPIADO';setTimeout(()=>button.textContent='COPIAR',1400);}
+          catch(err){button.textContent='COPIÁ MANUALMENTE';}
+          field.remove();
+        }
+      });
+    });
   </script>
 </body>
 </html>
