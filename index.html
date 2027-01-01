@@ -74,6 +74,15 @@
     .games-feature .offer-side{text-align:right;min-width:155px}
     .games-feature .offer-side strong{display:block;font-size:1rem;letter-spacing:.03em}
     .games-feature .offer-side small{display:block;color:#aaa;margin-top:5px;font-size:.75rem}
+    .game-search{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.035);padding:18px;margin:24px 0 16px}
+    .game-search label{display:block;color:#fff;font-weight:800;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+    .game-search-row{display:flex;gap:10px}
+    .game-search input[type="search"]{min-width:0;flex:1;background:#050505;border:1px solid #656565;color:#fff;padding:13px 14px;font:inherit;font-size:.9rem;outline:none}
+    .game-search input[type="search"]:focus{border-color:#fff;box-shadow:0 0 0 1px #fff}
+    .game-search button{background:#fff;color:#050609;border:1px solid #fff;padding:0 17px;font-size:.73rem;font-weight:800;letter-spacing:.07em;cursor:pointer}
+    .game-search button:hover{background:#d8d8d8}
+    .game-search-note{font-size:.76rem;line-height:1.6;color:#aaa;margin:10px 0 0}
+    .game-results-count{color:#bcbcbc;font-size:.78rem;margin:0 0 14px}
     .games-filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
     .game-filter{background:transparent;border:1px solid rgba(255,255,255,.26);color:#d0d0d0;padding:10px 14px;font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
     .game-filter[aria-pressed="true"],.game-filter:hover{background:#fff;color:#050609;border-color:#fff}
@@ -103,7 +112,7 @@
     .source-list a{font-size:.8rem;color:#d7d7d7;text-decoration:underline;text-decoration-color:#666;text-underline-offset:4px}
     .source-list a:hover{color:#fff;text-decoration-color:#fff}
     footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0;color:#687185;font-size:.78rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:760px){.games-grid{grid-template-columns:1fr}.games-feature{display:block}.games-feature .offer-side{text-align:left;margin-top:20px}.howto-steps{grid-template-columns:1fr}.cmd-row{align-items:stretch}.copy-command{padding:10px 9px}.download-grid{grid-template-columns:1fr}.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
+    @media(max-width:760px){.game-search-row{flex-direction:column}.game-search button{padding:13px}.games-grid{grid-template-columns:1fr}.games-feature{display:block}.games-feature .offer-side{text-align:left;margin-top:20px}.howto-steps{grid-template-columns:1fr}.cmd-row{align-items:stretch}.copy-command{padding:10px 9px}.download-grid{grid-template-columns:1fr}.links{display:none}.hero{min-height:590px;padding:85px 0}.grid{grid-template-columns:1fr}.tile{min-height:190px}.tile h3{margin-top:25px}.section-top{display:block}.section-copy{margin-top:12px}.feature{padding:24px}.scroll-note{margin-top:55px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -140,6 +149,16 @@
         <div class="offer-side"><strong>GRATIS POR TIEMPO LIMITADO</strong><small>Hasta el 7 de enero de 2027</small><div class="game-actions"><a class="game-link" href="https://store.epicgames.com/es-MX/free-games" target="_blank" rel="noopener">Ver regalo en Epic ↗</a></div></div>
       </div>
       <div class="section-top"><div><div class="kicker">Gratis para siempre</div><h2>Elegí tu próximo juego.</h2></div><p class="section-copy">No son demos: son juegos Free-to-Play o títulos publicados como gratuitos. Algunos ofrecen compras opcionales.</p></div>
+      <form class="game-search" id="game-search-form" action="https://store.steampowered.com/search/" method="get" target="_blank" rel="noopener noreferrer">
+        <label for="game-search-input">BUSCADOR DE JUEGOS GRATUITOS</label>
+        <div class="game-search-row">
+          <input id="game-search-input" type="search" name="term" placeholder="Buscá un juego por nombre o género..." autocomplete="off">
+          <input type="hidden" name="category1" value="998">
+          <input type="hidden" name="genre" value="Free to Play">
+          <button type="submit">BUSCAR EN STEAM ↗</button>
+        </div>
+        <p class="game-search-note">Mientras escribís, filtramos las recomendaciones de PixelNexo. Al pulsar “Buscar en Steam”, consultás el catálogo Free-to-Play oficial de Steam, con miles de resultados gratuitos. Verificá siempre el precio en la tienda antes de instalar.</p>
+      </form>
       <div class="games-filters" role="group" aria-label="Filtrar juegos gratis">
         <button class="game-filter" type="button" data-filter="all" aria-pressed="true">Todos</button>
         <button class="game-filter" type="button" data-filter="light" aria-pressed="false">PC modesta</button>
@@ -147,6 +166,8 @@
         <button class="game-filter" type="button" data-filter="adventure" aria-pressed="false">Aventura</button>
         <button class="game-filter" type="button" data-filter="multiplayer" aria-pressed="false">Multijugador</button>
       </div>
+      <p class="game-results-count" id="game-results-count" aria-live="polite">Mostrando juegos recomendados de PixelNexo.</p>
+      <p class="game-results-count" id="game-no-results" hidden>No encontramos coincidencias en las recomendaciones. Probá buscar en el catálogo completo de Steam con el botón de arriba.</p>
       <div class="games-grid">
         <article class="game-card" data-tags="light action multiplayer">
           <div class="game-meta">Lucha · Multijugador · Gratis permanente</div><h3>Brawlhalla</h3>
@@ -279,17 +300,33 @@
     else{start();document.addEventListener('visibilitychange',()=>document.hidden?stop():start());window.addEventListener('resize',()=>{resize();if(!reduce)start()},{passive:true})}
   })();
     const gameFilterButtons=document.querySelectorAll('.game-filter');
-    const gameCards=document.querySelectorAll('.game-card');
+    const gameCards=Array.from(document.querySelectorAll('.game-card'));
+    const gameSearchInput=document.getElementById('game-search-input');
+    const gameResultsCount=document.getElementById('game-results-count');
+    const gameNoResults=document.getElementById('game-no-results');
+    let activeGameFilter='all';
+    function updateGameResults(){
+      const term=(gameSearchInput?.value||'').trim().toLocaleLowerCase('es');
+      let shown=0;
+      gameCards.forEach(card=>{
+        const tags=(card.getAttribute('data-tags')||'').split(/\s+/);
+        const matchesTag=activeGameFilter==='all'||tags.includes(activeGameFilter);
+        const matchesText=!term||card.textContent.toLocaleLowerCase('es').includes(term);
+        card.hidden=!(matchesTag&&matchesText);
+        if(!card.hidden)shown++;
+      });
+      if(gameResultsCount)gameResultsCount.textContent='Mostrando '+shown+' de '+gameCards.length+' recomendaciones de PixelNexo.';
+      if(gameNoResults)gameNoResults.hidden=shown!==0;
+    }
     gameFilterButtons.forEach(button=>{
       button.addEventListener('click',()=>{
-        const filter=button.getAttribute('data-filter');
+        activeGameFilter=button.getAttribute('data-filter')||'all';
         gameFilterButtons.forEach(item=>item.setAttribute('aria-pressed',item===button?'true':'false'));
-        gameCards.forEach(card=>{
-          const tags=(card.getAttribute('data-tags')||'').split(/\\s+/);
-          card.hidden=filter!=='all'&&!tags.includes(filter);
-        });
+        updateGameResults();
       });
     });
+    if(gameSearchInput)gameSearchInput.addEventListener('input',updateGameResults);
+    updateGameResults();
     document.querySelectorAll('.copy-command').forEach(button=>{
       button.addEventListener('click',async()=>{
         const value=button.getAttribute('data-copy')||'';
